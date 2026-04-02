@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WellnessHub | Are You a Student?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="app.js"></script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4f46e5 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .container { width: 100%; max-width: 560px; }
+        .step-label {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            text-align: center;
+            margin-bottom: 0.75rem;
+        }
+        p.sub {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.75);
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+        .option-card {
+            background: rgba(255,255,255,0.08);
+            border: 2px solid rgba(255,255,255,0.15);
+            border-radius: 1.25rem;
+            padding: 2rem 1.5rem;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s, transform 0.2s;
+            text-align: center;
+            color: white;
+        }
+        .option-card:hover {
+            background: rgba(255,255,255,0.18);
+            border-color: rgba(255,255,255,0.6);
+            transform: translateY(-4px);
+        }
+        .option-card .emoji { font-size: 3rem; margin-bottom: 0.75rem; }
+        .option-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.4rem; }
+        .option-card p { font-size: 0.85rem; color: rgba(255,255,255,0.65); }
+        .option-card.student { border-color: rgba(167,139,250,0.5); }
+        .option-card.student:hover { border-color: #a78bfa; background: rgba(167,139,250,0.15); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="step-label">Step 1 of 2 — Profile Setup</div>
+        <h1>Are you a student? 🎓</h1>
+        <p class="sub">WellnessHub provides highly tailored support for academic stress and mental health.</p>
+
+        <div class="grid">
+            <div class="option-card student" onclick="selectStudent(true)">
+                <div class="emoji">📚</div>
+                <h3>Yes, I'm a Student</h3>
+                <p>Get academic stress tracking, exam-based tips, and mental wellness support.</p>
+            </div>
+            <div class="option-card" onclick="selectStudent(false)">
+                <div class="emoji">💼</div>
+                <h3>No, I'm a Professional</h3>
+                <p>General wellness tracking for non-student users.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        checkAuth(true);
+        function selectStudent(isStudent) {
+            if (!isStudent) {
+                alert('Currently, WellnessHub is designed exclusively for students. You will be signed out.');
+                logout();
+                return;
+            }
+            window.location.href = 'assessment.html';
+        }
+    </script>
+</body>
+</html>
