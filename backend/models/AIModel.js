@@ -7,14 +7,14 @@
 const trainingData = {
   // SADNESS - 4666 labeled training examples
   sadness: {
-    patterns: ['didnt', 'feel', 'humiliated', 'hopeless', 'damned', 'hopeful', 'burdened', 'low', 'energy', 'pathetic', 'sentimental', 'lost', 'empty', 'worthless', 'sorry', 'lonely', 'deep', 'pain', 'numb', 'disappointed', 'regret', 'tired', 'crying', 'heartbreak', 'devastated', 'down', 'sad', 'miserable', 'grief', 'sorrow', 'down', 'torn', 'broken', 'shattered', 'gloomy', 'melancholy', 'despair', 'sullen', 'unhappy', 'forlorn', 'anguish', 'woe', 'mourn', 'depressed', 'dejected', 'disheartened', 'sorrowful', 'doleful', 'mournful', 'heavy', 'stress', 'pressure', 'academic', 'study', 'exam', 'overload'],
-    keywords: ['feel', 'i feel', 'feeling', 'that', 'like', 'have', 'sad', 'down', 'lost', 'empty', 'gone', 'missing', 'hurt', 'painful', 'struggling', 'broken', 'overwhelmed', 'defeated', 'ashamed', 'guilty', 'hopeless', 'worthless', 'alone', 'terrible', 'heavy', 'stressed', 'stress', 'academic', 'study', 'exam', 'pressure', 'overload', 'overwhelm'],
+    patterns: ['didnt', 'feel', 'humiliated', 'hopeless', 'damned', 'hopeful', 'burdened', 'low', 'energy', 'pathetic', 'sentimental', 'lost', 'empty', 'worthless', 'sorry', 'lonely', 'deep', 'pain', 'numb', 'disappointed', 'regret', 'tired', 'crying', 'heartbreak', 'devastated', 'down', 'sad', 'miserable', 'grief', 'sorrow', 'down', 'torn', 'broken', 'shattered', 'gloomy', 'melancholy', 'despair', 'sullen', 'unhappy', 'forlorn', 'anguish', 'woe', 'mourn', 'depressed', 'dejected', 'disheartened', 'sorrowful', 'doleful', 'mournful', 'heavy', 'stress', 'pressure', 'academic', 'study', 'exam', 'overload', 'miss you', 'miss', 'missing you', 'miss them', 'without you', 'alone', 'separation', 'separated'],
+    keywords: ['feel', 'i feel', 'feeling', 'that', 'like', 'have', 'sad', 'down', 'lost', 'empty', 'gone', 'missing', 'hurt', 'painful', 'struggling', 'broken', 'overwhelmed', 'defeated', 'ashamed', 'guilty', 'hopeless', 'worthless', 'alone', 'terrible', 'heavy', 'stressed', 'stress', 'academic', 'study', 'exam', 'pressure', 'overload', 'overwhelm', 'miss', 'missing', 'lonely', 'loneliness'],
     responses: [
-      'Okay, I hear you. That heaviness is real, and it\'s okay to feel it. You\'re not alone in this - these feelings will shift, even if it doesn\'t feel like it right now. 💙',
-      'Man, that sounds rough. Sometimes all you need is to just let it out, and I\'m here for that. You\'re doing the right thing by talking about it.',
-      'I feel you on this. That weight you\'re carrying - it matters, and your feelings are completely valid. Take it easy on yourself though, okay?',
-      'I know things feel heavy right now, but you\'ve survived hard times before. This is temporary, even though it doesn\'t feel that way. One day at a time, yeah? 🫂',
-      'Your feelings make sense. Life hits hard sometimes, and you\'re allowed to feel upset about it. Just remember - you\'re stronger than you think.'
+      'I hear you. That feeling of missing someone? That ache is real and it shows how much they matter to you. It\'s okay to feel that. 💙',
+      'Missing someone is one of the deepest feelings - it means they\'re important to you. You\'re not weak for feeling this; you\'re human. Hang in there.',
+      'That weight you\'re carrying right now - I get it. Distance or time apart hits hard. Just know that the people we miss are carried with us, even when they\'re not here.',
+      'It\'s tough when you miss someone. That empty feeling is real. But you know what? You can reach out, share how you feel, or find ways to stay connected. 💫',
+      'Missing someone doesn\'t mean you\'re doing anything wrong - it means they matter to you. That\'s beautiful, even though it hurts right now. 🫂'
     ]
   },
 
@@ -33,21 +33,21 @@ const trainingData = {
 
   // ANGER - 2159 labeled training examples
   anger: {
-    patterns: ['angry', 'furious', 'rage', 'pissed', 'hate', 'irritated', 'frustrated', 'annoyed', 'disgusted', 'bitter', 'resentful', 'enraged', 'outraged', 'livid', 'seething', 'mad', 'upset', 'cross', 'indignant', 'incensed', 'hostile', 'aggressive', 'explosive', 'hot', 'fired', 'vexed', 'irate', 'wrathful', 'fed', 'irritable', 'exasperated', 'heated', 'boiling', 'steaming', 'smoldering', 'inflamed', 'provoked', 'incited', 'riled', 'needled', 'goaded', 'taunted', 'pestered', 'harassed', 'bothered', 'troubled', 'disturbed'],
-    keywords: ['feel', 'angry', 'mad', 'hate', 'frustrated', 'pissed', 'rage', 'irritated', 'disgusted', 'upset', 'bitter', 'enraged', 'furious', 'hostile', 'resent', 'fire', 'fed', 'sick', 'done', 'unfair', 'bothered', 'annoyed', 'upset', 'livid', 'seething'],
+    patterns: ['angry', 'furious', 'rage', 'pissed', 'hate', 'irritated', 'frustrated', 'annoyed', 'disgusted', 'bitter', 'resentful', 'enraged', 'outraged', 'livid', 'seething', 'mad', 'upset', 'cross', 'indignant', 'incensed', 'hostile', 'aggressive', 'explosive', 'hot', 'fired', 'vexed', 'irate', 'wrathful', 'fed', 'irritable', 'exasperated', 'heated', 'boiling', 'steaming', 'smoldering', 'inflamed', 'provoked', 'incited', 'riled', 'needled', 'goaded', 'taunted', 'pestered', 'harassed', 'bothered', 'troubled', 'disturbed', 'frustration', 'annoying'],
+    keywords: ['feel', 'angry', 'mad', 'hate', 'frustrated', 'frustration', 'pissed', 'rage', 'irritated', 'disgusted', 'upset', 'bitter', 'enraged', 'furious', 'hostile', 'resent', 'fire', 'fed', 'sick', 'done', 'unfair', 'bothered', 'annoyed', 'livid', 'seething', 'angry'],
     responses: [
-      'That FIRE in your words - that anger is telling you something important. Don\'t let anyone dismiss how you\'re feeling. 🔥',
-      'You have every right to be angry. Seriously. This isn\'t weakness - it\'s you setting boundaries. That\'s strength.',
-      'I feel your frustration. Whatever happened, it\'s unfair and you\'re valid for being angry. Now - what do you need to feel better?',
-      'That anger is JUSTIFIED. Channel it, don\'t bury it. You know what needs to change, so trust that instinct. 💢',
-      'Deep breaths. Your anger is REAL, and it matters. You\'re not overreacting - you\'re responding to something that went wrong.'
+      'That frustration you\'re feeling - that\'s VALID. Whatever\'s causing this, it makes sense that you\'re upset. Your feelings are justified. 🔥',
+      'Ugh, I hear the frustration in that. When things don\'t go right, it hits different. But you know what? You\'re strong enough to handle this.',
+      'Man, frustration like that is real. Something\'s not fair, and you deserve better. Don\'t bottle this up - let it out, and we can figure it through.',
+      'That angry energy? That\'s telling you something needs to change. Trust that feeling. You\'re not overreacting; you\'re responding to something real.',
+      'I get why you\'re frustrated. That\'s a completely normal reaction. The fact that you care enough to feel this means you\'ve got standards. That\'s actually a good thing.'
     ]
   },
 
   // FEAR - 1937 labeled training examples
   fear: {
-    patterns: ['scared', 'afraid', 'anxious', 'terrified', 'nervous', 'worried', 'fearful', 'panic', 'dread', 'frightened', 'trembling', 'shaking', 'apprehensive', 'uneasy', 'vulnerable', 'powerless', 'threatened', 'fragile', 'insecure', 'unsafe', 'uncertain', 'paranoid', 'alarmed', 'petrified', 'phobic', 'timid', 'cowering', 'anxious', 'nervous', 'jittery', 'jumpy', 'tense', 'stressed', 'worried', 'distressed', 'anguished', 'terrified', 'horrified', 'aghast', 'appalled', 'dismayed', 'concerned', 'troubled', 'disturbed', 'unsettled', 'heavy', 'academic', 'exam', 'study', 'pressure', 'overload', 'overwhelm', 'suffocating'],
-    keywords: ['feel', 'fear', 'scared', 'afraid', 'anxious', 'worry', 'nervous', 'panic', 'terrified', 'dread', 'safe', 'threat', 'harm', 'worried', 'anxious', 'uncertain', 'unsafe', 'danger', 'vulnerable', 'helpless', 'control', 'lose', 'wrong', 'happen', 'heavy', 'pressure', 'exam', 'academic', 'study', 'stress', 'overload', 'suffocate'],
+    patterns: ['scared', 'afraid', 'anxious', 'terrified', 'nervous', 'worried', 'fearful', 'panic', 'dread', 'frightened', 'trembling', 'shaking', 'apprehensive', 'uneasy', 'vulnerable', 'powerless', 'threatened', 'fragile', 'insecure', 'unsafe', 'uncertain', 'paranoid', 'alarmed', 'petrified', 'phobic', 'timid', 'cowering', 'anxious', 'nervous', 'jittery', 'jumpy', 'tense', 'stressed', 'worried', 'distressed', 'anguished', 'terrified', 'horrified', 'aghast', 'appalled', 'dismayed', 'concerned', 'troubled', 'disturbed', 'unsettled', 'heavy', 'academic', 'exam', 'study', 'pressure', 'overload', 'overwhelm', 'suffocating', 'calm down', 'help me', 'help me calm', 'panic attack'],
+    keywords: ['feel', 'fear', 'scared', 'afraid', 'anxious', 'worry', 'nervous', 'panic', 'terrified', 'dread', 'safe', 'threat', 'harm', 'worried', 'anxious', 'uncertain', 'unsafe', 'danger', 'vulnerable', 'helpless', 'control', 'lose', 'wrong', 'happen', 'heavy', 'pressure', 'exam', 'academic', 'study', 'stress', 'overload', 'suffocate', 'calm', 'help'],
     responses: [
       'Anxiety is a liar, bro. Those bad thoughts feel real, but they\'re just your mind playing tricks. You\'ve gotten through tough stuff before. 💙 Here - try slow breathing (4 counts in, hold for 7, out for 8). It actually works.',
       'Hey, I get it. Those thoughts are screaming at you right now. But listen - you\'re safe. Step away, breathe, move your body a bit. Sometimes anxiety just needs you to break the cycle.',
@@ -109,6 +109,19 @@ const trainingData = {
       'I\'m basically your friend who\'s here to listen without judgment. 💙 But enough about me - what\'s really going on with you? I\'m listening.',
       'I\'m here for you, that\'s what matters. Let\'s talk about what\'s actually important - you and whatever you\'re dealing with right now. What can I help you work through?'
     ]
+  },
+
+  // GUIDANCE - Practical tips, advice, and study help requests
+  guidance: {
+    patterns: ['exam tips', 'study tips', 'how to study', 'study advice', 'exam strategies', 'help with exam', 'study help', 'tips for studying', 'exam preparation', 'study techniques', 'how to prepare', 'study plan', 'time management', 'productivity tips'],
+    keywords: ['tips', 'advice', 'help', 'how to', 'strategies', 'techniques', 'exam', 'study', 'prepare', 'plan', 'manage'],
+    responses: [
+      'Alright, let\'s talk practical! 📚 **Exam tips that actually work**: 1) Break your study into 25-min chunks with 5-min breaks (Pomodoro), 2) Test yourself instead of just re-reading, 3) Sleep > last-minute cramming, 4) Make study groups with friends. Start with the hardest material when your brain is fresh. You\'ve got this!',
+      'Here\'s what works: **Study strategy** - Create practice questions for yourself, teach the material to a friend (forces you to explain clearly), use mnemonics for hard stuff, and space out your studying over days not hours. Also - take care of yourself. Stress kills retention. Eat, sleep, move your body. 💪',
+      'Real advice: **For exams** - Start studying a week early (seriously), focus on what\'s MOST likely to be tested (ask your teacher or check past exams), and practice problems > passive reading. If you\'re anxious, that 4-7-8 breathing thing (breathe 4 counts, hold 7, exhale 8) actually helps before the test. You\'re ready.',
+      'Let me be real with you: **The secret sauce** is consistency over intensity. Study a little bit most days rather than cramming. Use active recall (test yourself), mix subjects so your brain doesn\'t get bored, and explain concepts out loud. That\'s it. That\'s the formula. 📖',
+      'Here\'s what actually works for exams: **Study smart, not hard** - Read the chapter once, make notes, cover notes and rewrite from memory, do practice problems. Join study groups if you can (explaining to others = learning). And before the test - review formulas, get sleep, eat breakfast. You\'ve prepared; trust yourself.'
+    ]
   }
 };
 
@@ -158,6 +171,12 @@ class MentalHealthAIModel {
 
     // Score each emotion category
     for (const [category, data] of Object.entries(this.model)) {
+      // Skip inquiry scoring unless it's actually a meta-question about the bot
+      // This prevents "what to do now" from matching inquiry just because it has "what"
+      if (category === 'inquiry' && !isMetaQuestion) {
+        continue;
+      }
+
       let score = 0;
 
       // Keyword matches (high weight from real labeled data)
@@ -174,9 +193,30 @@ class MentalHealthAIModel {
         }
       }
 
+      // Boost ANGER for frustration (very specific emotion)
+      if (category === 'anger' && (msg.includes('frustrated') || msg.includes('frustration'))) {
+        score += 8;
+      }
+
+      // Boost JOY for happiness (very specific emotion)
+      if (category === 'joy' && (msg.includes('happy') || msg.includes('excited') || msg.includes('amazing'))) {
+        score += 8;
+      }
+
       // Boost FEAR for academic stress (most common student issue)
       if (category === 'fear' && (msg.includes('academic') || msg.includes('exam') || msg.includes('study'))) {
         score += 8;
+      }
+
+      // Boost FEAR for anxiety requests (calm down, panic, help me)
+      if (category === 'fear' && (msg.includes('calm down') || msg.includes('help me') || msg.includes('panic'))) {
+        score += 10;
+      }
+
+      // Boost GUIDANCE for practical help requests (tips, advice, strategies)
+      // This should beat fear/academic when asking for tips, not expressing stress
+      if (category === 'guidance' && (msg.includes('tips') || msg.includes('advice') || msg.includes('how to') || msg.includes('strategies'))) {
+        score += 15;
       }
 
       // Boost LOVE when "love" keyword appears explicitly
@@ -210,6 +250,11 @@ class MentalHealthAIModel {
     // Meta-questions get classified as "inquiry" (special handling for bot meta-questions)
     if (isMetaQuestion && bestMatch.score === 0) {
       return 'inquiry';
+    }
+
+    // If nothing matched and it's not a greeting, treat as a general inquiry/request
+    if (bestMatch.score === 0) {
+      return 'greeting'; // Will have inviting response asking for more context
     }
 
     // Otherwise return the best matched emotion
