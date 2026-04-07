@@ -1,53 +1,118 @@
-# WellnessHub | Digital Mental Health & Psychological Support System
+# 🧠 WellnessHub — Digital Mental Health Support System
 
-<p align="center">
-  A front-end, multi-page professional dashboard application entirely dedicated to mapping, assessing, and supporting the psychological equilibrium of students handling academic workloads.
-</p>
+A full-stack **MERN** application with **AI-powered mood analysis**, **personalized dashboard**, and a **chatbot** (MindMate) for university students.
 
-## ✨ Core Features
+---
 
-* **Intelligent Intake Assessment:** Contextual onboarding flow gathering information on current social habits, immediate academic timelines, and persistent personal challenges to define a student’s baseline snapshot.
-* **Premium Dashboard Architecture:** Designed mirroring enterprise-grade SaaS aesthetics using Tailwind CSS, including fully responsive sidemenus and interactive widget layout systems.
-* **Timestamped Mood Tracking:** Users can log their daily emotional states out of 5 distinct tiers. Entries are instantly saved and cataloged into their historical progress feed.
-* **Automated Client-Side Caching:** Utilizing localized JavaScript Object caching (`localStorage`) to guarantee uninterrupted session stability with zero database provisioning required.
-* **Emergency Routing Protocols:** Immediate access barriers for emergency hotlines disguised directly inside the Community support suite for immediate help when necessary.
+## 🏗️ Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| Frontend | React 18 + Vite + React Router |
+| Backend | Node.js + Express.js |
+| Database | MongoDB + Mongoose |
+| AI | Google Gemini 1.5 Flash API |
+| Auth | JWT (JSON Web Tokens) |
+| Charts | Recharts |
+
+---
 
 ## 🚀 Getting Started
 
-This application uses pure HTML5, standard JavaScript, and Tailwind CSS (via CDN). No complex bundlers or configurations required for basic local execution.
+### 1. Setup MongoDB
+- **Option A (Cloud):** Create a free cluster at [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) and get a connection string.
+- **Option B (Local):** Install MongoDB locally — default URI: `mongodb://localhost:27017/wellness_db`
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/Neemasree/Design-Thinking-Digital-Mental-Health-Psychological-Support-System-for-Students.git
-   ```
-2. **Access the directory:**
-   ```bash
-   cd Design-Thinking-Digital-Mental-Health-Psychological-Support-System-for-Students
-   ```
-3. **Run a Local Server:**
-   While you can open the HTML files directly, it is recommended to run a lightweight local server to prevent any potential local CORS restrictions.
-   ```bash
-   # If using Node:
-   npx serve .
-   
-   # Or using Python:
-   python -m http.server 8000
-   ```
-4. Navigate to `http://localhost:3000` (or `8000`) and the application will automatically route you into the initial login and assessment workflow.
+### 2. Configure Backend Environment
+Edit `backend/.env`:
+```env
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key_here
+GEMINI_API_KEY=your_gemini_api_key_here   # Get from https://aistudio.google.com/
+PORT=5000
+```
 
-## 🗂 Project Structure
+> **Note:** The app works WITHOUT a Gemini API key using a smart rule-based fallback. Add the key for full AI power.
 
-| File | Description |
-| ---- | ----------- |
-| `app.js` | The central brain handling session checks, login routing, and memory cache interactions. |
-| `index.html` | Base portal redirecting unauthenticated users cleanly to entry gates. |
-| `dashboard.html` | High-level interactive summary displaying widgets and aggregated statuses. |
-| `assessment.html` & `student-check.html` | The user onboarding and initial baseline metric gathering phase. |
-| `mood.html` & `progress.html` | Interfaces exclusively meant for check-ins and historical charting. |
-| `community.html` & `academics.html` | Dedicated knowledge bases for counseling connection and study frameworks. |
+### 3. Run the Backend
+```bash
+cd backend
+npm run dev
+```
+Server starts on: http://localhost:5000
 
-## 🎨 Technology Stack
-* **Markup:** Native HTML5
-* **Logic Framework:** Vanilla JavaScript (ES6) 
-* **Design System:** Tailwind CSS (CDN-delivered for rapid prototyping) featuring the crisp `Inter` typeface stack.
-* **Storage Provider:** Client-Bound `localStorage` DOM API
+### 4. Run the Frontend
+```bash
+cd frontend
+npm run dev
+```
+App opens on: http://localhost:5173
+
+---
+
+## 🤖 AI Features
+
+### Mood Analysis on Login
+- After logging in, the user writes a short journal entry or selects a mood
+- The **Gemini AI** reads the text, detects the emotional state, risk level, and generates 3 personalized suggestions
+- Falls back gracefully to rule-based analysis if no API key is set
+
+### Personalized Dashboard
+- Dashboard greeting, tips and video recommendations change based on:
+  - Current mood score
+  - Assessment data (stress, exams, challenges)
+  - Risk level calculation
+  - Mood history average
+
+### MindMate Chatbot
+- Floating chat widget available on every page
+- Maintains full conversation history in session
+- Gemini AI responds with empathetic, context-aware support
+- Falls back to curated responses if API is unavailable
+
+---
+
+## 📁 Project Structure
+
+```
+/
+├── backend/
+│   ├── controllers/      # authController, aiController, moodController
+│   ├── middleware/        # JWT auth middleware
+│   ├── models/            # User, MoodEntry, ChatLog (Mongoose)
+│   ├── routes/            # auth, mood, ai, dashboard
+│   ├── server.js
+│   └── .env
+├── frontend/
+│   └── src/
+│       ├── pages/         # Login, Register, Assessment, Dashboard, MoodCheck, Progress, Community, Academics
+│       ├── components/    # Layout, Chatbot
+│       ├── context/       # AuthContext (JWT + user state)
+│       └── services/      # Axios API service
+└── legacy/               # Original HTML/JS files (reference)
+```
+
+---
+
+## 🔑 API Endpoints
+
+| Method | Route | Description |
+|--------|-------|-------------|
+| POST | `/api/auth/register` | Register user |
+| POST | `/api/auth/login` | Login + get JWT |
+| GET | `/api/auth/me` | Get current user |
+| PUT | `/api/auth/assessment` | Save assessment |
+| POST | `/api/mood` | Save mood entry |
+| GET | `/api/mood/history` | Get mood history |
+| GET | `/api/mood/stats` | Get mood statistics |
+| POST | `/api/ai/analyze-mood` | AI mood analysis |
+| POST | `/api/ai/chat` | MindMate chatbot |
+| GET | `/api/dashboard` | Personalized dashboard plan |
+
+---
+
+## 🌐 Getting a Gemini API Key (Free)
+1. Go to [https://aistudio.google.com/](https://aistudio.google.com/)
+2. Sign in with your Google account
+3. Click **"Get API Key"**
+4. Copy the key and paste it in `backend/.env` as `GEMINI_API_KEY`
