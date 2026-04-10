@@ -2,6 +2,7 @@ import { Outlet, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useState } from 'react';
 import Chatbot from './Chatbot';
+import PanicButton from './PanicButton';
 
 const NAV_ITEMS = [
   { path:'/dashboard', label:'Dashboard', icon:'🏠' },
@@ -107,6 +108,9 @@ export default function Layout() {
 
       {/* Floating Chatbot */}
       <Chatbot />
+
+      {/* Panic Button for Emergency Help */}
+      <PanicButton />
     </div>
   );
 }

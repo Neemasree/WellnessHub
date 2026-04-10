@@ -39,10 +39,39 @@ const userSchema = new mongoose.Schema({
     moodScore: { type: Number, default: 3 },
     updatedAt: { type: Date }
   },
+  emergencyContacts: [
+    {
+      name: {
+        type: String,
+        required: true,
+        trim: true
+      },
+      relationship: {
+        type: String,
+        enum: ['friend', 'family', 'partner', 'counselor', 'mentor', 'other'],
+        default: 'friend'
+      },
+      phone: {
+        type: String,
+        required: true,
+        trim: true
+      },
+      email: {
+        type: String,
+        trim: true,
+        lowercase: true
+      },
+      addedAt: {
+        type: Date,
+        default: Date.now
+      }
+    }
+  ],
   analytics: {
     panicCount: { type: Number, default: 0 },
     streak: { type: Number, default: 0 },
-    lastCheckinDate: { type: String }
+    lastCheckinDate: { type: String },
+    lastPanicActivation: { type: Date }
   }
 }, { timestamps: true });
 

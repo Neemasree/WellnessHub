@@ -8,12 +8,12 @@ const moodEntrySchema = new mongoose.Schema({
   },
   mood: {
     type: String,
-    enum: ['great', 'good', 'okay', 'sad', 'sick', 'struggling'],
+    enum: ['great', 'good', 'okay', 'sad', 'sick', 'struggling', 'crisis'],
     required: true
   },
   moodScore: {
     type: Number,
-    min: 1,
+    min: 0,
     max: 5,
     required: true
   },
@@ -40,12 +40,18 @@ const moodEntrySchema = new mongoose.Schema({
   },
   source: {
     type: String,
-    enum: ['login-checkin', 'daily-checkin', 'manual', 'journal-entry'],
+    enum: ['login-checkin', 'daily-checkin', 'manual', 'journal-entry', 'panic-button'],
     default: 'daily-checkin'
+  },
+  isPanicActivation: {
+    type: Boolean,
+    default: false
   }
 }, { timestamps: true });
 
-// Index for quick user mood queries
+// Index for quick user mood queries and crisis monitoring
 moodEntrySchema.index({ user: 1, createdAt: -1 });
+moodEntrySchema.index({ isPanicActivation: 1, createdAt: -1 }); // Track panic activations for admin
+moodEntrySchema.index({ crisisLevel: 1, createdAt: -1 }); // Track crisis entries
 
 module.exports = mongoose.model('MoodEntry', moodEntrySchema);

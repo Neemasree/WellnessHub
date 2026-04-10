@@ -16,6 +16,7 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/mood', require('./routes/mood'));
 app.use('/api/ai', require('./routes/ai'));
 app.use('/api/dashboard', require('./routes/dashboard'));
+app.use('/api/emergency-contacts', require('./routes/emergencyContact'));
 
 // Health check
 app.get('/', (req, res) => res.json({ message: 'WellnessHub API is running 🌱' }));

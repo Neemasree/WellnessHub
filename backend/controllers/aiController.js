@@ -486,4 +486,110 @@ const getDashboardPlan = async (req, res) => {
   }
 };
 
-module.exports = { analyzeMood, chat, getDashboardPlan };
+// @POST /api/ai/panic-button
+// Emergency panic button activation
+const panicButtonActivation = async (req, res) => {
+  try {
+    const { userId, timestamp, userName } = req.body;
+    const user = req.user;
+
+    // Log panic button activation to database for admin review
+    const panicLog = {
+      user: user._id,
+      activatedAt: new Date(),
+      userName: user.name || userName,
+      timestamp: new Date(timestamp),
+      reason: 'User activated panic button'
+    };
+
+    // Create a critical mood entry marked as panic activation
+    await MoodEntry.create({
+      user: user._id,
+      mood: 'crisis',
+      moodScore: 0,
+      journalEntry: 'PANIC BUTTON ACTIVATED - User is in immediate distress',
+      source: 'panic-button',
+      crisisLevel: 'IMMEDIATE',
+      isPanicActivation: true,
+      aiAnalysis: {
+        detectedMood: 'crisis',
+        moodScore: 0,
+        riskLevel: 'IMMEDIATE',
+        isCrisis: true,
+        summary: 'Panic button activated. User requires immediate professional support.'
+      }
+    });
+
+    // Create a chat log entry with crisis resources
+    const crisisMessage = `
+🚨 **PANIC BUTTON ACTIVATED** - Emergency Support Resources:
+
+**IMMEDIATE HELP:**
+- **Call 988** (US Suicide Prevention Lifeline) - Available 24/7
+- **Text HOME to 741741** (Crisis Text Line)
+- **Call 911** for life-threatening emergency
+
+**International:**
+- Find crisis centers: https://www.iasp.info/resources/Crisis_Centres/
+
+**Important:** You are NOT alone. Trained professionals are ready to help you RIGHT NOW.
+Please reach out to one of these resources or tell a trusted person how you're feeling immediately.
+
+Your safety and wellbeing are the top priority. 💙
+    `;
+
+    await ChatLog.create({
+      user: user._id,
+      sessionId: `panic_${user._id}_${Date.now()}`,
+      messages: [
+        {
+          role: 'system',
+          content: crisisMessage,
+          timestamp: new Date(),
+          isCrisisResponse: true,
+          isPanicActivation: true
+        }
+      ],
+      sessionTopic: 'CRISIS_PANIC_BUTTON',
+      isPanicSession: true
+    });
+
+    // Update user to mark recent activity/crisis state
+    await User.findByIdAndUpdate(user._id, {
+      'currentMood.mood': 'crisis',
+      'currentMood.isCrisis': true,
+      'currentMood.moodScore': 0,
+      'currentMood.updatedAt': new Date(),
+      'analytics.lastPanicActivation': new Date()
+    });
+
+    console.log(`🆘 PANIC BUTTON ACTIVATED by ${user.name} (${user._id}) at ${new Date().toISOString()}`);
+
+    res.json({
+      success: true,
+      message: 'Emergency resources activated',
+      crisisWarning: crisisMessage,
+      resources: {
+        suicide_lifeline: '988 (US)',
+        crisis_text: 'Text HOME to 741741',
+        emergency: '911',
+        international: 'https://www.iasp.info/resources/Crisis_Centres/'
+      }
+    });
+  } catch (err) {
+    console.error('Panic button error:', err);
+    // Still send helpful response even if logging fails
+    res.json({
+      success: true,
+      message: 'Emergency resources activated',
+      resources: {
+        suicide_lifeline: '988 (US)',
+        crisis_text: 'Text HOME to 741741',
+        emergency: '911',
+        international: 'https://www.iasp.info/resources/Crisis_Centres/'
+      }
+    });
+  }
+};
+
+module.exports = { analyzeMood, chat, getDashboardPlan, panicButtonActivation };
